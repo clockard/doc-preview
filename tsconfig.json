@@ -20,5 +20,7 @@
     // Typecheck against source so a missing dist build never breaks `npm run typecheck`.
     "paths": { "offline-doc-preview": ["packages/doc-preview/src/index.ts"] }
   },
-  "include": ["packages/*/src", "examples/*/src", "scripts", "tests"]
+  "include": ["packages/*/src", "examples/*/src", "scripts", "tests"],
+  // Checked separately under nodenext against the built package (npm run check:types).
+  "exclude": ["tests/types-nodenext"]
 }
