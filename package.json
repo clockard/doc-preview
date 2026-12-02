@@ -17,10 +17,11 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check:offline": "node scripts/check-offline.mjs",
+    "check:types": "tsc -p tests/types-nodenext/tsconfig.json",
     "fixtures": "node scripts/make-fixtures.mjs",
     "smoke": "npm run build -w examples/demo && node scripts/smoke.mjs",
     "smoke:offline": "npm run build -w examples/demo && node scripts/smoke.mjs --offline",
-    "verify": "npm run check:offline && npm run typecheck && npm test && npm run build"
+    "verify": "npm run check:offline && npm run typecheck && npm test && npm run build && npm run check:types"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.0",

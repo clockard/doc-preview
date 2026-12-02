@@ -1,6 +1,7 @@
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import dts from 'vite-plugin-dts'
 import pkg from './package.json' with { type: 'json' }
 
 /**
@@ -16,7 +17,13 @@ const external = [
 ]
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // Roll every declaration into a single dist/index.d.ts. Per-file .d.ts output
+    // keeps extensionless relative imports, which node16/nodenext consumers can't
+    // resolve (#3); one self-contained file has none.
+    dts({ tsconfigPath: './tsconfig.build.json', rollupTypes: true }),
+  ],
   build: {
     lib: {
       entry: resolve(import.meta.dirname, 'src/index.ts'),

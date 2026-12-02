@@ -1,0 +1,15 @@
+{
+  // Typechecks the *built* package the way a Node ESM consumer sees it (#3).
+  // Run after `npm run build`; skipLibCheck stays off so broken .d.ts files fail loudly.
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": []
+  },
+  "files": ["consumer.mts"]
+}
